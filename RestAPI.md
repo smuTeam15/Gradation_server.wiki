@@ -23,13 +23,12 @@
     //nothing 
 }  
 ```  
-### GET  /api/v1/channel  
+### GET  /api/v1/channel/{id}  
+id : 사용자의 PK 값 id  
 #### Request Data
 ```
 {  
-    "title" : "channel 제목",   
-    "category" : "channel 분류",
-    "picture" : "channel 사진"  
+    //nothing  
 }  
 ```  
 #### Response Data
