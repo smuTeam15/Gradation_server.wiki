@@ -19,10 +19,17 @@
     "userPicture" : "로그인한 사용자 이미지"
 }  
 ```  
-// else
+```  
+// else  
 {
     //nothing
-}
+}  
+```  
+## login  
+| 프로토콜 | URI | 내용 |
+| :-------- | :--------: | --------: |
+| GET | /oauth/authorization/naver | 네이버 로그인 |
+| GET | /oauth/authorization/google | 구글 로그인 |    
 
 ## channel  
 | 프로토콜 | URI | 내용 |
