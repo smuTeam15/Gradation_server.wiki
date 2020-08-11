@@ -23,8 +23,7 @@
     //nothing 
 }  
 ```  
-### GET  /api/v1/channel/{id}  
-id : 사용자의 PK 값 id  
+### GET  /api/v1/channel/  
 #### Request Data
 ```
 {  
@@ -34,11 +33,11 @@ id : 사용자의 PK 값 id
 #### Response Data
 ```
 {  
-    //nothing 
+    // 접속중인 user의 채널 목록  
 }  
 ```  
 ### PUT  /api/v1/channel/{id}  
-id : 삭제하고 하는 채널의 id  
+id : update하고자 하는 채널의 id  
 #### Request Data
 ```
 {  
