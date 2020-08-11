@@ -12,12 +12,17 @@
 }  
 ```  
 #### Response Data
-```
+```  
+// 사용자가 OAuth 로그인 한 경우
 {  
     "userName" : "로그인한 사용자 아이디",
     "userPicture" : "로그인한 사용자 이미지"
 }  
 ```  
+// else
+{
+    //nothing
+}
 
 ## channel  
 | 프로토콜 | URI | 내용 |
