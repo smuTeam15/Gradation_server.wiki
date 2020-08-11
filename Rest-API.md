@@ -1,5 +1,24 @@
 # Gradation Rest API  
 
+## index  
+| 프로토콜 | URI | 내용 |
+| :-------- | :--------: | --------: |
+| GET | / | 메인 화면 |  
+### GET  /  
+#### Request Data
+```
+{  
+    //nothing
+}  
+```  
+#### Response Data
+```
+{  
+    "userName" : "로그인한 사용자 아이디",
+    "userPicture" : "로그인한 사용자 이미지"
+}  
+```  
+
 ## channel  
 | 프로토콜 | URI | 내용 |
 | :-------- | :--------: | --------: |
