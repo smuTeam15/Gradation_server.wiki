@@ -2,8 +2,9 @@
 
 ## index  
 | 프로토콜 | URI | 내용 |
-| :-------- | :--------: | --------: |
+| :-------- | :-------- | :-------- |
 | GET | / | 메인 화면 |  
+| GET | /v1/login | 로그인 정보와 사용자의 채널 목록 반환 |  
 ### GET  /  
 #### Request Data
 ```
@@ -13,27 +14,48 @@
 ```  
 #### Response Data
 ```  
-// 사용자가 OAuth 로그인 한 경우
 {  
-    "userName" : "로그인한 사용자 아이디",
-    "userPicture" : "로그인한 사용자 이미지"
+    //nothing
 }  
 ```  
-```  
-// else  
-{
+### GET  /v1/login  
+#### Request Data
+```
+{  
     //nothing
+}  
+```  
+#### Response Data
+```  
+{  
+    "userName" : "로그인한 사용자 닉네임",
+    "userPicture" : "로그인한 사용자 이미지"
+    "channelList" : [
+                        {
+                            "id" : "채널 id",  
+                            "firstSchool" : "등록한 첫번째 학교",  
+                            "secondSchool" : "등록한 두번째 학교",  
+                            "description" : "채널 설명",  
+                            "category" : "채널 분류",  
+                            "firstPicture" : "첫번째 학교 사진",  
+                            "secondPicture" : "두번째 학교 사진",  
+                            "owner" : "채널을 등록한 사람 id",  
+                        },
+                        {
+                            //List 형식 : 상단과 동일
+                        }
+                    ]
 }  
 ```  
 ## login  
 | 프로토콜 | URI | 내용 |
-| :-------- | :--------: | --------: |
+| :-------- | :-------- | :-------- |
 | GET | /oauth/authorization/naver | 네이버 로그인 |
 | GET | /oauth/authorization/google | 구글 로그인 |    
 
 ## channel  
 | 프로토콜 | URI | 내용 |
-| :-------- | :--------: | --------: |
+| :-------- | :-------- | :-------- |
 | POST | /api/v1/channel | 채널 생성 |
 | GET | /api/v1/channel | 사용자가 등록한 채널 조회 |
 | PUT | /api/v1/channel/{channel_id} | 채널 수정 |
@@ -43,9 +65,12 @@
 #### Request Data
 ```
 {  
-    "title" : "channel 제목",   
-    "category" : "channel 분류",
-    "picture" : "channel 사진"  
+    "firstSchool" : "첫번째 학교",  
+    "secondSchool" : "두번째 학교",  
+    "description" : "채널 설명",  
+    "category" : "채널 분류",  
+    "firstPicture" : "첫번째 학교 사진",  
+    "secondPicture" : "두번째 학교 사진",  
 }  
 ```  
 #### Response Data
@@ -64,17 +89,34 @@
 #### Response Data
 ```
 {  
-    // 접속중인 user의 채널 목록  
-}  
+    "/*익명이라 테스트해봐야함*/" : [
+                        {
+                            "id" : "채널 id",  
+                            "firstSchool" : "등록한 첫번째 학교",  
+                            "secondSchool" : "등록한 두번째 학교",  
+                            "description" : "채널 설명",  
+                            "category" : "채널 분류",  
+                            "firstPicture" : "첫번째 학교 사진",  
+                            "secondPicture" : "두번째 학교 사진",  
+                            "owner" : "채널을 등록한 사람 id",  
+                        },
+                        {
+                            //List 형식 : 상단과 동일
+                        }
+                    ]
+} 
 ```  
 ### PUT  /api/v1/channel/{id}  
 id : update하고자 하는 채널의 id  
 #### Request Data
 ```
 {  
-    "title" : "channel의 수정 제목",   
-    "category" : "channel의 수정 분류",
-    "picture" : "channel의 수정 사진"  
+    "firstSchool" : "첫번째 학교",  
+    "secondSchool" : "두번째 학교",  
+    "description" : "채널 설명",  
+    "category" : "채널 분류",  
+    "firstPicture" : "첫번째 학교 사진",  
+    "secondPicture" : "두번째 학교 사진",  
 }  
 ```  
 #### Response Data
