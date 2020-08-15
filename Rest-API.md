@@ -138,4 +138,82 @@ id : 삭제하고 하는 채널의 id
 {  
     //nothing 
 }  
+```  
+## dailymission  
+| 프로토콜 | URI | 내용 |
+| :-------- | :-------- | :-------- |
+| POST | /api/v1/dailymission | 일일 미션 생성 |
+| GET | /api/v1/dailymission/{channelId} | 채널에 등록된 일일 미션 조회 |
+| PUT | /api/v1/dailymission/{channelId}| 일일 미션 수정 |
+| DEL | /api/v1/dailymission/{channelId} | 일일 미션 삭제 |  
+  
+### POST  /api/v1/dailymission  
+#### Request Data
+```
+{  
+    "content" : "일일 미션 내용",  
+    "channelId" : "일일 미션이 등록될 채널 ID",  
+}  
+```  
+#### Response Data
+```
+{  
+    //nothing 
+}  
+```  
+### GET  /api/v1/dailymission/{channelId}  
+channelId : 조회하고자 하는 채널의 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```  
+성공시  
+{  
+    "/*익명이라 테스트해봐야함*/" : [
+                        {
+                            "dailyMissionId" : "일일 미션 ID",  
+                            "content" : "일일 미션 내용"  
+                        },
+                        {
+                            //List 형식 : 상단과 동일
+                        }
+                    ]
+} 
+``` 
+```  
+현재 user의 ID가 channel에 속해있지 않는 경우  
+null
+```  
+### PUT  /api/v1/channel/{channelId}  
+channelId : update하고자 하는 일일 미션이 속한 채널의 ID  
+#### Request Data
+```
+{  
+    "dailyMissionId" : "일일 미션 ID",  
+    "content" : "일일 미션 내용"  
+}  
+```  
+#### Response Data
+```
+{  
+    //nothing 
+}  
+```  
+### DELETE  /api/v1/dailymission/{channelId}  
+channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```
+{  
+    //nothing 
+}  
 ```
