@@ -64,22 +64,19 @@
 ### POST  /api/v1/channel  
 #### Request Data
 ```
-{  
+form-data
     "firstSchool" : "첫번째 학교",  
     "secondSchool" : "두번째 학교",  
     "description" : "채널 설명",  
     "category" : "채널 분류",  
     "firstPicture" : "첫번째 학교 사진",  
     "secondPicture" : "두번째 학교 사진",  
-}  
 ```  
 #### Response Data
-```
-{  
-    //nothing 
-}  
 ```  
-### GET  /api/v1/channel/  
+생성된 채널 ID
+```  
+### GET  /api/v1/channel1/  
 #### Request Data
 ```
 {  
@@ -106,24 +103,27 @@
                     ]
 } 
 ```  
-### PUT  /api/v1/channel/{id}  
-id : update하고자 하는 채널의 id  
+### PUT  /api/v1/channel/{channelId}  
+channelId : update하고자 하는 채널 id  
 #### Request Data
 ```
-{  
+form-data
     "firstSchool" : "첫번째 학교",  
     "secondSchool" : "두번째 학교",  
     "description" : "채널 설명",  
     "category" : "채널 분류",  
     "firstPicture" : "첫번째 학교 사진",  
     "secondPicture" : "두번째 학교 사진",  
-}  
 ```  
 #### Response Data
-```
-{  
-    //nothing 
-}  
+```  
+Response 200 : 성공
+```  
+```  
+Response 204 : 요청한 채널 ID가 존재하지 않음
+```  
+```  
+Response 403 : 수정 권한이 없는 채널에 접근
 ```  
 ### DELETE  /api/v1/channel/{id}  
 id : 삭제하고 하는 채널의 id
@@ -136,15 +136,9 @@ id : 삭제하고 하는 채널의 id
 #### Response Data
 ```  
 Response 200 : 성공
-{  
-    //nothing 
-}  
 ```  
 ```  
 Response 405 : 권한 없는 사용자 접근
-{  
-    //nothing 
-}  
 ```  
 ## dailymission  
 | 프로토콜 | URI | 내용 |
