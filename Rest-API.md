@@ -134,7 +134,14 @@ id : 삭제하고 하는 채널의 id
 }  
 ```  
 #### Response Data
-```
+```  
+Response 200 : 성공
+{  
+    //nothing 
+}  
+```  
+```  
+Response 405 : 권한 없는 사용자 접근
 {  
     //nothing 
 }  
