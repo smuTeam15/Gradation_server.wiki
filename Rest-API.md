@@ -70,7 +70,7 @@ form-data
     "description" : "채널 설명",  
     "category" : "채널 분류",  
     "firstPicture" : "첫번째 학교 사진",  
-    "secondPicture" : "두번째 학교 사진",  
+    "secondPicture" : "두번째 학교 사진"  
 ```  
 #### Response Data
 ```  
@@ -95,7 +95,7 @@ form-data
                             "category" : "채널 분류",  
                             "firstPicture" : "첫번째 학교 사진",  
                             "secondPicture" : "두번째 학교 사진",  
-                            "owner" : "채널을 등록한 사람 id",  
+                            "owner" : "채널을 등록한 사람 id"  
                         },
                         {
                             //List 형식 : 상단과 동일
@@ -113,7 +113,7 @@ form-data
     "description" : "채널 설명",  
     "category" : "채널 분류",  
     "firstPicture" : "첫번째 학교 사진",  
-    "secondPicture" : "두번째 학교 사진",  
+    "secondPicture" : "두번째 학교 사진"  
 ```  
 #### Response Data
 ```  
@@ -125,8 +125,8 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 Response 403 : 수정 권한이 없는 채널에 접근
 ```  
-### DELETE  /api/v1/channel/{id}  
-id : 삭제하고 하는 채널의 id
+### DELETE  /api/v1/channel/{channelId}  
+channelId : 삭제하고 하는 채널 ID
 #### Request Data
 ```
 {  
@@ -138,8 +138,11 @@ id : 삭제하고 하는 채널의 id
 Response 200 : 성공
 ```  
 ```  
-Response 405 : 권한 없는 사용자 접근
+Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
+```  
+Response 403 : 수정 권한이 없는 채널에 접근
+```   
 ## dailymission  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
