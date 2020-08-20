@@ -85,23 +85,21 @@ form-data
 ```  
 #### Response Data
 ```
-{  
-    "/*익명이라 테스트해봐야함*/" : [
-                        {
-                            "id" : "채널 id",  
-                            "firstSchool" : "등록한 첫번째 학교",  
-                            "secondSchool" : "등록한 두번째 학교",  
-                            "description" : "채널 설명",  
-                            "category" : "채널 분류",  
-                            "firstPicture" : "첫번째 학교 사진의 CDN 주소",  
-                            "secondPicture" : "두번째 학교 사진 CDN 주소",  
-                            "owner" : "현재 사용자에게 수정권한 == true ? 사용자 ID : -1"  
-                        },
-                        {
-                            //List 형식 : 상단과 동일
-                        }
-                    ]
-} 
+[
+    {
+        "id" : 채널 ID,
+        "firstSchool" : "등록한 첫번째 학교",  
+        "secondSchool" : "등록한 두번째 학교",  
+        "description" : "채널 설명",  
+        "category" : "채널 분류",  
+        "firstPicture" : "첫번째 학교 사진의 CDN 주소",  
+        "secondPicture" : "두번째 학교 사진의 CDN 주소",  
+        "owner" : 현재 사용자에게 수정권한 == true ? 사용자 ID : -1  
+    },
+    {
+        //List 형식 : 상단과 동일
+    }
+]  
 ```  
 ### PUT  /api/v1/channel/{channelId}  
 channelId : update하고자 하는 채널 ID  
@@ -179,10 +177,33 @@ channelId : 게시글이 속한 채널의 ID
 ```  
 #### Response Data
 ```  
-Response 200 : 성공
-{  
-    "/*익명이라 테스트해봐야함*/"
-} 
+Response 200 : 성공  
+[
+    {
+        "id" : 채널 ID,
+        "picture" : "게시판 사진의 CDN",  
+        "content" : "게시판 내용",  
+        "user" : { 
+                     "id" : 게시판 작성자 ID,
+                     "name" : "게시판 작성자의 닉네임"
+                     "email" : "게시판 작성자의 이메일"
+                     "picture" : "게시판 작성자의 사진"
+                 }  
+        "likes" : [
+                      {
+                          "id" : 좋아요 ID
+                          // ================== 수정중 =================
+                          
+                      },
+                      {
+                          //List 형식 : 상단과 동일
+                      }
+                  ]
+    },
+    {
+        //List 형식 : 상단과 동일
+    }
+]  
 ```  
 ```  
 Response 204 : 요청한 채널 ID가 존재하지 않음
