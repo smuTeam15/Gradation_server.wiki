@@ -139,22 +139,22 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근
+Response 403 : 삭제 권한이 없는 채널에 접근
 ```  
 ## post  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
 | POST | /api/v1/post | 게시글 생성 |
-| GET | /api/v1/post/{channelId} | 채널에 등록된 게시판 조회 |
-| PUT | /api/v1/post/{}| 게시판 수정 |
-| DEL | /api/v1/post/{} | 게시판 삭제 |  
+| GET | /api/v1/post/{channelId} | 채널에 등록된 게시글 조회 |
+| PUT | /api/v1/post/{}| 게시글 수정 |
+| DEL | /api/v1/post/{} | 게시글 삭제 |  
   
 ### POST  /api/v1/post
 #### Request Data
 ```
 form-data
-    "picture" : "게시판 사진",  
-    "content" : "게시판 내용",  
+    "picture" : "게시글 사진",  
+    "content" : "게시글 내용",  
     "channelId" : "채널 ID",  
 ```  
 #### Response Data  
@@ -165,7 +165,7 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근  
+Response 403 : 게시글 생성 권한이 없는 채널에 접근  
 ```  
 ### GET  /api/v1/post/{channelId}  
 channelId : 게시글이 속한 채널의 ID
@@ -181,13 +181,13 @@ Response 200 : 성공
 [
     {
         "id" : 채널 ID,
-        "picture" : "게시판 사진의 CDN",  
-        "content" : "게시판 내용",  
+        "picture" : "게시글 사진의 CDN",  
+        "content" : "게시글 내용",  
         "user" : { 
-                     "id" : 게시판 작성자 ID,
-                     "name" : "게시판 작성자의 닉네임"
-                     "email" : "게시판 작성자의 이메일"
-                     "picture" : "게시판 작성자의 사진"
+                     "id" : 게시글 작성자 ID,
+                     "name" : "게시글 작성자의 닉네임"
+                     "email" : "게시글 작성자의 이메일"
+                     "picture" : "게시글 작성자의 사진"
                  }  
         "likes" : [
                       {
@@ -264,7 +264,7 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 해당 채널에 일일 미션을 생성할 권한이 없음  
+Response 403 : 일일 미션 생성 권한이 없는 채널에 접근  
 ```  
 ### GET  /api/v1/dailymission/{channelId}  
 channelId : 일일 미션이 속한 채널의 ID
@@ -291,7 +291,7 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근  
+Response 403 : 조회 권한이 없는 채널에 접근  
 ```  
 ### PUT  /api/v1/dailyMission/{channelId}  
 channelId : 일일 미션이 속한 채널의 ID  
@@ -329,5 +329,5 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음  
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근  
+Response 403 : 삭제 권한이 없는 채널에 접근  
 ```  
