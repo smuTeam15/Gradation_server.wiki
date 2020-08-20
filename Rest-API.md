@@ -93,9 +93,9 @@ form-data
                             "secondSchool" : "등록한 두번째 학교",  
                             "description" : "채널 설명",  
                             "category" : "채널 분류",  
-                            "firstPicture" : "첫번째 학교 사진",  
-                            "secondPicture" : "두번째 학교 사진",  
-                            "owner" : "채널을 등록한 사람 id"  
+                            "firstPicture" : "첫번째 학교 사진의 CDN 주소",  
+                            "secondPicture" : "두번째 학교 사진 CDN 주소",  
+                            "owner" : "현재 사용자에게 수정권한 == true ? 사용자 ID : -1"  
                         },
                         {
                             //List 형식 : 상단과 동일
@@ -104,7 +104,7 @@ form-data
 } 
 ```  
 ### PUT  /api/v1/channel/{channelId}  
-channelId : update하고자 하는 채널 id  
+channelId : update하고자 하는 채널 ID  
 #### Request Data
 ```
 form-data
@@ -142,7 +142,83 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
 Response 403 : 수정 권한이 없는 채널에 접근
-```   
+```  
+## Post  
+| 프로토콜 | URI | 내용 |
+| :-------- | :-------- | :-------- |
+| POST | /api/v1/post | 게시글 생성 |
+| GET | /api/v1/post/{channelId} | 채널에 등록된 게시판 조회 |
+| PUT | /api/v1/post/{}| 게시판 수정 |
+| DEL | /api/v1/post/{} | 게시판 삭제 |  
+  
+### POST  /api/v1/post
+#### Request Data
+```
+form-data
+    "picture" : "게시판 사진",  
+    "content" : "게시판 내용",  
+    "channelId" : "채널 ID",  
+```  
+#### Response Data  
+```  
+Response 200 : 성공
+```  
+```  
+Response 204 : 요청한 채널 ID가 존재하지 않음
+```  
+```  
+Response 403 : 수정 권한이 없는 채널에 접근  
+```  
+### GET  /api/v1/post/{channelId}  
+channelId : 게시글이 속한 채널의 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```  
+Response 200 : 성공
+{  
+    "/*익명이라 테스트해봐야함*/"
+} 
+```  
+```  
+Response 204 : 요청한 채널 ID가 존재하지 않음
+```  
+```  
+Response 403 : 수정 권한이 없는 채널에 접근  
+```  
+### PUT  /api/v1/channel/{channelId}  
+channelId : update하고자 하는 일일 미션이 속한 채널의 ID  
+#### Request Data
+```
+{  
+    "dailyMissionId" : "일일 미션 ID",  
+    "content" : "일일 미션 내용"  
+}  
+```  
+#### Response Data
+```
+{  
+    //nothing 
+}  
+```  
+### DELETE  /api/v1/dailymission/{channelId}  
+channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```
+{  
+    //nothing 
+}  
+```
 ## dailymission  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
