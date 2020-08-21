@@ -378,7 +378,8 @@ Response 200 : 성공
         "content" : "주간 화제 내용",  
         "weeklyTopicComments" : [
                                     {
-                                        "id" : 일일 화제 댓글 ID,
+                                        "name" : "사용자 이름",
+                                        "commentId" : 일일 화제 댓글 ID,
                                         "comment" : "일일 화제 댓글 내용",
                                         
                                     },
