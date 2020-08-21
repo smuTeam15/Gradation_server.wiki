@@ -251,10 +251,10 @@ channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
 ### POST  /api/v1/dailymission  
 #### Request Data
 ```
-{  
+form-data
+    "picture" : "일일 미션 사진",  
     "content" : "일일 미션 내용",  
-    "channelId" : "일일 미션이 등록될 채널 ID",  
-}  
+    "channelId" : "일일 미션이 등록될 채널 ID"  
 ```  
 #### Response Data
 ```  
@@ -297,10 +297,11 @@ Response 403 : 조회 권한이 없는 채널에 접근
 channelId : 일일 미션이 속한 채널의 ID  
 #### Request Data
 ```
-{  
-    "dailyMissionId" : "일일 미션 ID",  
-    "content" : "일일 미션 내용"  
-}  
+form-data
+    "id" : 일일 미션 ID,
+    "picture" : "일일 미션 사진",  
+    "content" : "일일 미션 내용",  
+    "channelId" : "일일 미션이 등록될 채널 ID"  
 ```  
 #### Response Data
 ```  
