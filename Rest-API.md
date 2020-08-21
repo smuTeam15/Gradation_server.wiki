@@ -337,7 +337,7 @@ Response 403 : 삭제 권한이 없는 채널에 접근
 | POST | /api/v1/weeklytopic| 주간 화제 생성 |
 | GET | /api/v1/weeklytopic/{channelId} | 채널에 등록된 주간 화제 조회 |
 | PUT | /api/v1/weeklytopic/{channelId}| 주간 화제 수정 |
-| DEL | /api/v1/weeklytopic/{channelId}/{weeklytopic} | 주간 화제 삭제 |  
+| DEL | /api/v1/weeklytopic/{channelId}/{weeklyTopicId} | 주간 화제 삭제 |  
   
 ### POST  /api/v1/weeklytopic  
 #### Request Data
@@ -399,13 +399,15 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 Response 403 : 조회 권한이 없는 채널에 접근  
 ```  
-### PUT  /api/v1/dailyMission/{channelId}  
-channelId : 일일 미션이 속한 채널의 ID  
-#### Request Data
+### PUT  /api/v1/weeklytopic/{channelId}  
+channelId : 주간 화제가 속한 채널의 ID  
+#### Request Data  
 ```
 {  
-    "dailyMissionId" : "일일 미션 ID",  
-    "content" : "일일 미션 내용"  
+    "id" : 주간 화제 ID,  
+    "title" : "주간 화제 제목",  
+    "category" : "주간 화제 분류",  
+    "content" : "주간 화제 내용"  
 }  
 ```  
 #### Response Data
@@ -413,14 +415,14 @@ channelId : 일일 미션이 속한 채널의 ID
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 채널 ID가 존재하지 않음
+Response 204 : 요청한 채널 ID 혹은 주간 화제 ID가 존재하지 않음
 ```  
 ```  
 Response 403 : 수정 권한이 없는 채널에 접근  
 ```   
-### DELETE  /api/v1/dailymission/{channelId}/{dailyMissionId}  
-channelId : 일일 미션이 속한 채널의 ID  
-dailyMissionId : 일일 미션 ID
+### DELETE  /api/v1/weeklytopic/{channelId}/{weeklyTopicId}  
+channelId : 주간 화제가 속한 채널의 ID  
+weeklyTopicId : 주간 화제 ID  
 #### Request Data
 ```
 {  
@@ -432,7 +434,7 @@ dailyMissionId : 일일 미션 ID
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 채널 ID가 존재하지 않음  
+Response 204 : 요청한 채널 ID 혹은 주간 화제 ID가 존재하지 않음  
 ```  
 ```  
 Response 403 : 삭제 권한이 없는 채널에 접근  
