@@ -248,7 +248,7 @@ channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
 | GET | /api/v1/post/likes/{postId} | 게시글에 등록된 좋아요 조회 |  
 | DEL | /api/v1/post/likes/{likesId} | 좋아요 삭제 |  
   
-### POST  /api/v1/likes/{postId}
+### POST  /api/v1/post/likes/{postId}
 postId : 좋아요를 생성할 게시글 ID  
 #### Request Data
 ```
@@ -266,7 +266,7 @@ Response 204 : 요청한 게시글 ID가 존재하지 않음
 ```  
 Response 403 : 좋아요 생성 권한이 없는 게시글에 접근  
 ```  
-### GET  /api/v1/likes/{postId} 
+### GET  /api/v1/post/likes/{postId} 
 postId : 좋아요를 조회하려는 게시글 ID
 #### Request Data
 ```
