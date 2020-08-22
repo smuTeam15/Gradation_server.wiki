@@ -168,7 +168,7 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 Response 403 : 게시글 생성 권한이 없는 채널에 접근  
 ```  
 ### GET  /api/v1/post/{channelId}  
-channelId : 게시글이 속한 채널의 ID
+channelId : 게시글을 조회하려는 채널의 ID
 #### Request Data
 ```
 {  
@@ -210,9 +210,9 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근  
+Response 403 : 조회 권한이 없는 채널에 접근  
 ```  
-### PUT  /api/v1/channel/{channelId}  
+### PUT  /api/v1/channel/{channelId}  // 수정중
 channelId : update하고자 하는 일일 미션이 속한 채널의 ID  
 #### Request Data
 ```
@@ -227,7 +227,7 @@ channelId : update하고자 하는 일일 미션이 속한 채널의 ID
     //nothing 
 }  
 ```  
-### DELETE  /api/v1/dailymission/{channelId}  
+### DELETE  /api/v1/dailymission/{channelId}  // 수정중
 channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
 #### Request Data
 ```
@@ -241,6 +241,146 @@ channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
     //nothing 
 }  
 ```
+## postlikes  
+| 프로토콜 | URI | 내용 |
+| :-------- | :-------- | :-------- |
+| POST | /api/v1/post/likes/{postId} | 좋아요 생성 |
+| GET | /api/v1/post/likes/{postId} | 게시글에 등록된 좋아요 조회 |  
+| DEL | /api/v1/post/likes/{likesId} | 좋아요 삭제 |  
+  
+### POST  /api/v1/likes/{postId}
+postId : 좋아요를 생성할 게시글 ID  
+#### Request Data
+```
+{
+    //nothing
+}
+```  
+#### Response Data  
+```  
+Response 200 : 성공
+```  
+```  
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 좋아요 생성 권한이 없는 게시글에 접근  
+```  
+### GET  /api/v1/likes/{postId} 
+postId : 좋아요를 조회하려는 게시글 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```  
+Response 200 : 성공  
+[
+    {
+        "userId" : 사용자 ID,
+    },
+    {
+        //List 형식 : 상단과 동일
+    }
+]  
+```  
+```  
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 조회 권한이 없는 게시글에 접근  
+```  
+### DELETE  /api/v1/post/likes/{likesId}  
+likesId : 삭제할 좋아요 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```  
+Response 200 : 성공  
+```  
+```  
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 삭제 권한이 없는 게시글에 접근  
+```  
+## postlikes  
+| 프로토콜 | URI | 내용 |
+| :-------- | :-------- | :-------- |
+| POST | /api/v1/post/comment/{postId} | 게시글 댓글 생성 |
+| GET | /api/v1/post/comment/{postId} | 게시글 댓글 조회 |  
+| DEL | /api/v1/post/comment/{postCommentId} | 게시글 삭제 |  
+  
+### POST  /api/v1/post/comment/{postId}
+postId : 댓글을 생성할 게시글 ID  
+#### Request Data
+```
+{
+    "comment" : "댓글 내용"
+}
+```  
+#### Response Data  
+```  
+Response 200 : 성공
+```  
+```  
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 댓글 생성 권한이 없는 게시글에 접근  
+```  
+### GET  /api/v1/post/comment/{postId}
+postId : 댓글을 조회할 게시글 ID 
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```  
+Response 200 : 성공  
+[
+    {
+        "userId" : 사용자 ID,
+        "userName" : "댓글 작성자 이름",
+        "comment" : "댓글 내용"
+    },
+    {
+        //List 형식 : 상단과 동일
+    }
+]  
+```  
+```  
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 조회 권한이 없는 게시글에 접근  
+```  
+### DELETE  /api/v1/post/comment/{postCommentId}  
+postCommentId : 삭제할 게시글 댓글 ID
+#### Request Data
+```
+{  
+    //nothing  
+}  
+```  
+#### Response Data
+```  
+Response 200 : 성공  
+```  
+```  
+Response 204 : 요청한 게시글 댓글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 삭제 권한이 없는 게시글에 접근  
+```  
 ## dailymission  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
