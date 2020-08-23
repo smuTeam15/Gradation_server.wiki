@@ -481,19 +481,18 @@ Response 403 : 삭제 권한이 없는 일일 미션에 접근
 ## weeklytopic  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
-| POST | /api/v1/weeklytopic| 주간 화제 생성 |
+| POST | /api/v1/weeklytopic/{channelId} | 주간 화제 생성 |
 | GET | /api/v1/weeklytopic/{channelId} | 채널에 등록된 주간 화제 조회 |
-| PUT | /api/v1/weeklytopic/{channelId}| 주간 화제 수정 |
-| DEL | /api/v1/weeklytopic/{channelId}/{weeklyTopicId} | 주간 화제 삭제 |  
+| PUT | /api/v1/weeklytopic/{weeklyTopicId}| 주간 화제 수정 |
+| DEL | /api/v1/weeklytopic/{weeklyTopicId} | 주간 화제 삭제 |  
   
-### POST  /api/v1/weeklytopic  
+### POST  /api/v1/weeklytopic{channelId}  
 #### Request Data
 ```
 {  
     "title" : "주간 화제 제목",  
     "category" : "주간 화제 분류",  
     "content" : "주간 화제 내용",  
-    "channelId" : "주간 화제가 등록될 채널 ID"  
 }  
 ```  
 #### Response Data
@@ -525,7 +524,7 @@ Response 200 : 성공
         "content" : "주간 화제 내용",  
         "weeklyTopicComments" : [
                                     {
-                                        "name" : "사용자 이름",
+                                        "userName" : "사용자 이름",
                                         "commentId" : 일일 화제 댓글 ID,
                                         "comment" : "일일 화제 댓글 내용",
                                         
@@ -546,12 +545,11 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 Response 403 : 조회 권한이 없는 채널에 접근  
 ```  
-### PUT  /api/v1/weeklytopic/{channelId}  
-channelId : 주간 화제가 속한 채널의 ID  
+### PUT  /api/v1/weeklytopic/{weeklyTopicId}  
+weeklyTopicId : 주간 화제 ID  
 #### Request Data  
 ```
 {  
-    "id" : 주간 화제 ID,  
     "title" : "주간 화제 제목",  
     "category" : "주간 화제 분류",  
     "content" : "주간 화제 내용"  
@@ -562,14 +560,13 @@ channelId : 주간 화제가 속한 채널의 ID
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 채널 ID 혹은 주간 화제 ID가 존재하지 않음
+Response 204 : 요청한 주간 화제 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근  
+Response 403 : 수정 권한이 없는 주간 화제에 접근  
 ```   
-### DELETE  /api/v1/weeklytopic/{channelId}/{weeklyTopicId}  
-channelId : 주간 화제가 속한 채널의 ID  
-weeklyTopicId : 주간 화제 ID  
+### DELETE  /api/v1/weeklytopic/{weeklyTopicId}  
+weeklyTopicId : 삭제하려는 주간 화제 ID  
 #### Request Data
 ```
 {  
@@ -581,17 +578,17 @@ weeklyTopicId : 주간 화제 ID
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 채널 ID 혹은 주간 화제 ID가 존재하지 않음  
+Response 204 : 요청한 주간 화제 ID가 존재하지 않음  
 ```  
 ```  
-Response 403 : 삭제 권한이 없는 채널에 접근  
+Response 403 : 삭제 권한이 없는 주간 화제에 접근  
 ```  
 ## weeklytopiccomment  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
 | POST | /api/v1/weeklytopic/comment/{weeklyTopicId} | 주간 화제 댓글 생성 |
 | GET | /api/v1/weeklytopic/comment/{weeklyTopicId} | 주간 화제에 등록된 댓글 조회 |  
-| DEL | /api/v1/weeklytopic/comment/{weeklyTopicCommentId} | 댓글 삭제 |  
+| DEL | /api/v1/weeklytopic/comment/{weeklyTopicCommentId} | 주간 화제 댓글 삭제 |  
   
 ### POST  /api/v1/weeklytopic/comment/{weeklyTopicId}  
 weeklyTopicId : 댓글을 등록할 주간 화제 ID  
@@ -624,7 +621,7 @@ weeklyTopicId : 댓글을 조회할 주간 화제 ID
 Response 200 : 성공  
 [
     {
-        "name" : "댓글을 작성한 사용자 이름",
+        "userName" : "댓글을 작성한 사용자 이름",
         "commentId" : "댓글 ID",  
         "comment" : "댓글 내용"
     },
