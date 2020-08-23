@@ -146,8 +146,8 @@ Response 403 : 삭제 권한이 없는 채널에 접근
 | :-------- | :-------- | :-------- |
 | POST | /api/v1/post | 게시글 생성 |
 | GET | /api/v1/post/{channelId} | 채널에 등록된 게시글 조회 |
-| PUT | /api/v1/post/{}| 게시글 수정 |
-| DEL | /api/v1/post/{} | 게시글 삭제 |  
+| PUT | /api/v1/post/{postId}| 게시글 수정 |
+| DEL | /api/v1/post/{postId} | 게시글 삭제 |  
   
 ### POST  /api/v1/post
 #### Request Data
@@ -251,12 +251,12 @@ Response 403 : 삭제 권한이 없는 게시글에 접근
 ## postlikes  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
-| POST | /api/v1/post/likes/{postId} | 좋아요 생성 |
+| POST | /api/v1/post/likes/{postId} | 게시글에 좋아요 추가 |
 | GET | /api/v1/post/likes/{postId} | 게시글에 등록된 좋아요 조회 |  
-| DEL | /api/v1/post/likes/{likesId} | 좋아요 삭제 |  
+| DEL | /api/v1/post/likes/{likesId} | 게시글에 등록한 좋아요 삭제 |  
   
 ### POST  /api/v1/post/likes/{postId}
-postId : 좋아요를 생성할 게시글 ID  
+postId : 좋아요를 등록할 게시글 ID  
 #### Request Data
 ```
 {
@@ -286,7 +286,7 @@ postId : 좋아요를 조회하려는 게시글 ID
 Response 200 : 성공  
 [
     {
-        "userId" : 사용자 ID,
+        "userId" : 좋아요를 등록한 사용자 ID,
     },
     {
         //List 형식 : 상단과 동일
@@ -312,12 +312,12 @@ likesId : 삭제할 좋아요 ID
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 게시글 ID가 존재하지 않음
+Response 204 : 요청한 게시글 좋아요 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 삭제 권한이 없는 게시글에 접근  
+Response 403 : 삭제 권한이 없는 게시글 좋아요에 접근  
 ```  
-## postlikes  
+## postcomment  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
 | POST | /api/v1/post/comment/{postId} | 게시글 댓글 생성 |
@@ -355,7 +355,7 @@ postId : 댓글을 조회할 게시글 ID
 Response 200 : 성공  
 [
     {
-        "userId" : 사용자 ID,
+        "commentId" : 댓글 ID,
         "userName" : "댓글 작성자 이름",
         "comment" : "댓글 내용"
     },
@@ -386,7 +386,7 @@ Response 200 : 성공
 Response 204 : 요청한 게시글 댓글 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 삭제 권한이 없는 게시글에 접근  
+Response 403 : 삭제 권한이 없는 게시글 댓글에 접근  
 ```  
 ## dailymission  
 | 프로토콜 | URI | 내용 |
