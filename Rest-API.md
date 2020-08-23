@@ -33,8 +33,8 @@
     "channelList" : [
                         {
                             "id" : "채널 id",  
-                            "firstSchool" : "등록한 첫번째 학교",  
-                            "secondSchool" : "등록한 두번째 학교",  
+                            "firstSchool" : "등록한 첫번째 학교 이름",  
+                            "secondSchool" : "등록한 두번째 학교 이름",  
                             "description" : "채널 설명",  
                             "category" : "채널 분류",  
                             "firstPicture" : "첫번째 학교 사진",  
@@ -58,15 +58,15 @@
 | :-------- | :-------- | :-------- |
 | POST | /api/v1/channel | 채널 생성 |
 | GET | /api/v1/channel | 사용자가 등록한 채널 조회 |
-| PUT | /api/v1/channel/{channel_id} | 채널 수정 |
-| DEL | /api/v1/channel/{channel_id} | 채널 삭제 |  
+| PUT | /api/v1/channel/{channelId} | 채널 수정 |
+| DEL | /api/v1/channel/{channelId} | 채널 삭제 |  
   
 ### POST  /api/v1/channel  
 #### Request Data
 ```
 form-data
-    "firstSchool" : "첫번째 학교",  
-    "secondSchool" : "두번째 학교",  
+    "firstSchool" : "첫번째 학교 이름",  
+    "secondSchool" : "두번째 학교 이름",  
     "description" : "채널 설명",  
     "category" : "채널 분류",  
     "firstPicture" : "첫번째 학교 사진",  
@@ -76,7 +76,7 @@ form-data
 ```  
 생성된 채널 ID
 ```  
-### GET  /api/v1/channel1/  
+### GET  /api/v1/channel1  
 #### Request Data
 ```
 {  
@@ -88,8 +88,8 @@ form-data
 [
     {
         "id" : 채널 ID,
-        "firstSchool" : "등록한 첫번째 학교",  
-        "secondSchool" : "등록한 두번째 학교",  
+        "firstSchool" : "등록한 첫번째 학교 이름",  
+        "secondSchool" : "등록한 두번째 학교 이름",  
         "description" : "채널 설명",  
         "category" : "채널 분류",  
         "firstPicture" : "첫번째 학교 사진의 CDN 주소",  
@@ -102,12 +102,12 @@ form-data
 ]  
 ```  
 ### PUT  /api/v1/channel/{channelId}  
-channelId : update하고자 하는 채널 ID  
+channelId : 수정하려는 채널 ID  
 #### Request Data
 ```
 form-data
-    "firstSchool" : "첫번째 학교",  
-    "secondSchool" : "두번째 학교",  
+    "firstSchool" : "첫번째 학교 이름",  
+    "secondSchool" : "두번째 학교 이름",  
     "description" : "채널 설명",  
     "category" : "채널 분류",  
     "firstPicture" : "첫번째 학교 사진",  
@@ -124,7 +124,7 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 Response 403 : 수정 권한이 없는 채널에 접근
 ```  
 ### DELETE  /api/v1/channel/{channelId}  
-channelId : 삭제하고 하는 채널 ID
+channelId : 삭제하려는 채널 ID
 #### Request Data
 ```
 {  
@@ -155,7 +155,7 @@ Response 403 : 삭제 권한이 없는 채널에 접근
 form-data
     "picture" : "게시글 사진",  
     "content" : "게시글 내용",  
-    "channelId" : "채널 ID",  
+    "channelId" : "채널 ID"  
 ```  
 #### Response Data  
 ```  
@@ -168,7 +168,7 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 Response 403 : 게시글 생성 권한이 없는 채널에 접근  
 ```  
 ### GET  /api/v1/post/{channelId}  
-channelId : 게시글을 조회하려는 채널의 ID
+channelId : 게시글을 조회하려는 채널 ID
 #### Request Data
 ```
 {  
@@ -180,7 +180,7 @@ channelId : 게시글을 조회하려는 채널의 ID
 Response 200 : 성공  
 [
     {
-        "id" : 채널 ID,
+        "id" : 게시글 ID,
         "picture" : "게시글 사진의 CDN",  
         "content" : "게시글 내용",  
         "userName" : "게시글을 등록한 사용자의 이름",
@@ -196,7 +196,7 @@ Response 200 : 성공
         "comments" : [
                          {
                              "commentId" : 댓글 ID  
-                             "userName" : "댓글 단 사용자의 이름"  
+                             "userName" : "댓글을 작성한 사용자의 이름"  
                              "comment" : "댓글 내용"  
                          },
                          {
@@ -210,25 +210,28 @@ Response 200 : 성공
 Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 조회 권한이 없는 채널에 접근  
+Response 403 : 조회 권한이 없는 게시글에 접근  
 ```  
-### PUT  /api/v1/channel/{channelId}  // 수정중
-channelId : update하고자 하는 일일 미션이 속한 채널의 ID  
+### PUT  /api/v1/post/{postId}  
+postId : 수정하려는 게시글 ID  
 #### Request Data
 ```
-{  
-    "dailyMissionId" : "일일 미션 ID",  
-    "content" : "일일 미션 내용"  
-}  
+form-data
+    "picture" : "게시글 사진",  
+    "content" : "게시글 내용"  
 ```  
 #### Response Data
 ```
-{  
-    //nothing 
-}  
+Response 200 : 성공  
+```    
 ```  
-### DELETE  /api/v1/dailymission/{channelId}  // 수정중
-channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 수정 권한이 없는 게시글에 접근  
+```  
+### DELETE  /api/v1/post/{postId}  
+postId : 삭제하려는 게시글 ID
 #### Request Data
 ```
 {  
@@ -237,10 +240,14 @@ channelId : 삭제하고 하는 일일 미션이 속한 채널의 ID
 ```  
 #### Response Data
 ```
-{  
-    //nothing 
-}  
-```
+Response 200 : 성공  
+```    
+```  
+Response 204 : 요청한 게시글 ID가 존재하지 않음
+```  
+```  
+Response 403 : 삭제 권한이 없는 게시글에 접근  
+```  
 ## postlikes  
 | 프로토콜 | URI | 내용 |
 | :-------- | :-------- | :-------- |
