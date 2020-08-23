@@ -394,7 +394,7 @@ Response 403 : 삭제 권한이 없는 게시글 댓글에 접근
 | POST | /api/v1/dailymission | 일일 미션 생성 |
 | GET | /api/v1/dailymission/{channelId} | 채널에 등록된 일일 미션 조회 |
 | PUT | /api/v1/dailymission/{channelId}| 일일 미션 수정 |
-| DEL | /api/v1/dailymission/{channelId}/{dailyMissionId} | 일일 미션 삭제 |  
+| DEL | /api/v1/dailymission/{dailyMissionId} | 일일 미션 삭제 |  
   
 ### POST  /api/v1/dailymission  
 #### Request Data
@@ -402,7 +402,7 @@ Response 403 : 삭제 권한이 없는 게시글 댓글에 접근
 form-data
     "picture" : "일일 미션 사진",  
     "content" : "일일 미션 내용",  
-    "channelId" : "일일 미션이 등록될 채널 ID"  
+    "channelId" : "일일 미션을 등록할 채널 ID"  
 ```  
 #### Response Data
 ```  
@@ -427,8 +427,9 @@ channelId : 일일 미션이 속한 채널의 ID
 Response 200 : 성공
 [
     {
-        "name" : dailyMission ID,
-        "content" : "일일 미션 내용",
+        "id" : dailyMission ID,
+        "picture" : "일일 미션 사진 CDN",
+        "content" : "일일 미션 내용"
     },
     {
         //List 형식 : 상단과 동일
@@ -441,29 +442,26 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 Response 403 : 조회 권한이 없는 채널에 접근  
 ```  
-### PUT  /api/v1/dailyMission/{channelId}  
-channelId : 일일 미션이 속한 채널의 ID  
+### PUT  /api/v1/dailyMission/{dailyMissionId}  
+dailyMissionId : 일일 미션 ID  
 #### Request Data
 ```
 form-data
-    "id" : 일일 미션 ID,
     "picture" : "일일 미션 사진",  
     "content" : "일일 미션 내용",  
-    "channelId" : "일일 미션이 등록될 채널 ID"  
 ```  
 #### Response Data
 ```  
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 채널 ID가 존재하지 않음
+Response 204 : 요청한 일일 미션 ID가 존재하지 않음
 ```  
 ```  
-Response 403 : 수정 권한이 없는 채널에 접근  
+Response 403 : 수정 권한이 없는 일일 미션에 접근  
 ```   
-### DELETE  /api/v1/dailymission/{channelId}/{dailyMissionId}  
-channelId : 일일 미션이 속한 채널의 ID  
-dailyMissionId : 일일 미션 ID
+### DELETE  /api/v1/dailymission/{dailyMissionId}  
+dailyMissionId : 삭제하려는 일일 미션 ID
 #### Request Data
 ```
 {  
@@ -475,10 +473,10 @@ dailyMissionId : 일일 미션 ID
 Response 200 : 성공  
 ```  
 ```  
-Response 204 : 요청한 채널 ID가 존재하지 않음  
+Response 204 : 요청한 일일 미션 ID가 존재하지 않음  
 ```  
 ```  
-Response 403 : 삭제 권한이 없는 채널에 접근  
+Response 403 : 삭제 권한이 없는 일일 미션에 접근  
 ```  
 ## weeklytopic  
 | 프로토콜 | URI | 내용 |
