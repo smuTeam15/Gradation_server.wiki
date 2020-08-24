@@ -28,7 +28,7 @@
 #### Response Data
 ```  
 {  
-    "userId" : 로그인한 사용자 ID
+    "userId" : 로그인한 사용자 ID,
     "userName" : "로그인한 사용자 닉네임",
     "userPicture" : "로그인한 사용자 이미지"
     "channelList" : [
@@ -287,6 +287,7 @@ postId : 좋아요를 조회하려는 게시글 ID
 Response 200 : 성공  
 [
     {
+        "id" : 게시글 좋아요 ID,
         "userId" : 좋아요를 등록한 사용자 ID,
     },
     {
