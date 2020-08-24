@@ -28,6 +28,7 @@
 #### Response Data
 ```  
 {  
+    "userId" : 로그인한 사용자 ID
     "userName" : "로그인한 사용자 닉네임",
     "userPicture" : "로그인한 사용자 이미지"
     "channelList" : [
