@@ -95,7 +95,7 @@ form-data
         "category" : "채널 분류",  
         "firstPicture" : "첫번째 학교 사진의 CDN 주소",  
         "secondPicture" : "두번째 학교 사진의 CDN 주소",  
-        "owner" : 현재 사용자에게 수정권한 == true ? 사용자 ID : -1  
+        "owner" : 채널을 생성한 사용자 ID  
     },
     {
         //List 형식 : 상단과 동일
