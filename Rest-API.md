@@ -61,6 +61,7 @@
 | GET | /api/v1/channel | 사용자가 등록한 채널 조회 |
 | PUT | /api/v1/channel/{channelId} | 채널 수정 |
 | DEL | /api/v1/channel/{channelId} | 채널 삭제 |  
+| POST | /api/v1/channel/{channelCode} | 다른 채널에 가입 |  
   
 ### POST  /api/v1/channel  
 #### Request Data
@@ -141,6 +142,19 @@ Response 204 : 요청한 채널 ID가 존재하지 않음
 ```  
 ```  
 Response 403 : 삭제 권한이 없는 채널에 접근
+```  
+### POST  /api/v1/channel/{channelCode}  
+channelCode : 가입하려는 채널의 가입 코드  
+#### Request Data
+```
+    //nothing
+```  
+#### Response Data
+```  
+Response 200 : 성공
+```  
+```  
+Response 204 : 요청한 채널 가입 코드가 존재하지 않음
 ```  
 ## post  
 | 프로토콜 | URI | 내용 |
