@@ -8,11 +8,11 @@
 ### GET  /  
 #### Request Data
 ```
-    //nothing
+//nothing
 ```  
 #### Response Data
 ```  
-    //nothing
+  //nothing
 ```  
 ### GET  /v1/login  
 #### Request Data
