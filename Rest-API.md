@@ -8,22 +8,16 @@
 ### GET  /  
 #### Request Data
 ```
-{  
     //nothing
-}  
 ```  
 #### Response Data
 ```  
-{  
     //nothing
-}  
 ```  
 ### GET  /v1/login  
 #### Request Data
 ```
-{  
     //nothing
-}  
 ```  
 #### Response Data
 ```  
@@ -81,9 +75,7 @@ form-data
 ### GET  /api/v1/channel1  
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```
@@ -129,9 +121,7 @@ Response 403 : 수정 권한이 없는 채널에 접근
 channelId : 삭제하려는 채널 ID
 #### Request Data
 ```
-{  
     //nothing    
-}  
 ```  
 #### Response Data
 ```  
@@ -186,9 +176,7 @@ Response 403 : 게시글 생성 권한이 없는 채널에 접근
 channelId : 게시글을 조회하려는 채널 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -249,9 +237,7 @@ Response 403 : 수정 권한이 없는 게시글에 접근
 postId : 삭제하려는 게시글 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```
@@ -274,9 +260,7 @@ Response 403 : 삭제 권한이 없는 게시글에 접근
 postId : 좋아요를 등록할 게시글 ID  
 #### Request Data
 ```
-{
     //nothing
-}
 ```  
 #### Response Data  
 ```  
@@ -292,9 +276,7 @@ Response 403 : 좋아요 생성 권한이 없는 게시글에 접근
 postId : 좋아요를 조회하려는 게시글 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -319,9 +301,7 @@ Response 403 : 조회 권한이 없는 게시글에 접근
 likesId : 삭제할 좋아요 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -362,9 +342,7 @@ Response 403 : 댓글 생성 권한이 없는 게시글에 접근
 postId : 댓글을 조회할 게시글 ID 
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -390,9 +368,7 @@ Response 403 : 조회 권한이 없는 게시글에 접근
 postCommentId : 삭제할 게시글 댓글 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -434,9 +410,7 @@ Response 403 : 일일 미션 생성 권한이 없는 채널에 접근
 channelId : 일일 미션이 속한 채널의 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -480,9 +454,7 @@ Response 403 : 수정 권한이 없는 일일 미션에 접근
 dailyMissionId : 삭제하려는 일일 미션 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -525,9 +497,7 @@ Response 403 : 주간 화제 생성 권한이 없는 채널에 접근
 channelId : 주간 화제가 속한 채널의 ID
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -585,9 +555,7 @@ Response 403 : 수정 권한이 없는 주간 화제에 접근
 weeklyTopicId : 삭제하려는 주간 화제 ID  
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -628,9 +596,7 @@ Response 403 : 댓글 생성 권한이 없는 주간 화제에 접근
 weeklyTopicId : 댓글을 조회할 주간 화제 ID  
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
@@ -657,9 +623,7 @@ Response 403 : 조회 권한이 없는 주간 화제에 접근
 weeklyTopicCommentId : 주간 화제 댓글 ID  
 #### Request Data
 ```
-{  
     //nothing  
-}  
 ```  
 #### Response Data
 ```  
