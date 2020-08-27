@@ -186,8 +186,9 @@ Response 200 : 성공
         "id" : 게시글 ID,
         "picture" : "게시글 사진의 CDN",  
         "content" : "게시글 내용",  
-        "userName" : "게시글을 등록한 사용자의 이름",
-        "userPicture" : "게시글 등록한 사용자의 사진 CDN",  
+        "userId" : 게시글을 등록한 사용자 ID
+        "userName" : "게시글을 등록한 사용자 이름",
+        "userPicture" : "게시글 등록한 사용자 사진 CDN",  
         "likesId" : [
                         { 
                             "userId" : 게시글 좋아요를 누른 사용자 ID,  
@@ -207,6 +208,9 @@ Response 200 : 성공
                              //List 형식 : 상단과 동일
                          }
                      ]
+    },
+    {
+        //List 형식 : 상단과 동일
     }
 ]  
 ```  
