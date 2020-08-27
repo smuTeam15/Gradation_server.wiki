@@ -198,8 +198,9 @@ Response 200 : 성공
                     ]  
         "comments" : [
                          {
-                             "commentId" : 댓글 ID  
-                             "userName" : "댓글을 작성한 사용자의 이름"  
+                             "commentId" : 댓글 ID,  
+                             "userId" : 댓글을 작성한 사용자 ID,
+                             "userName" : "댓글을 작성한 사용자 이름"  
                              "comment" : "댓글 내용"  
                          },
                          {
@@ -350,6 +351,7 @@ Response 200 : 성공
 [
     {
         "commentId" : 댓글 ID,
+        "userId" : "댓글 작성자 ID",
         "userName" : "댓글 작성자 이름",
         "comment" : "댓글 내용"
     },
@@ -510,6 +512,7 @@ Response 200 : 성공
         "content" : "주간 화제 내용",  
         "weeklyTopicComments" : [
                                     {
+                                        "userId" : 사용자 ID,
                                         "userName" : "사용자 이름",
                                         "commentId" : 일일 화제 댓글 ID,
                                         "comment" : "일일 화제 댓글 내용",
@@ -603,6 +606,7 @@ weeklyTopicId : 댓글을 조회할 주간 화제 ID
 Response 200 : 성공  
 [
     {
+        "userId" : 댓글을 작성한 사용자 ID,
         "userName" : "댓글을 작성한 사용자 이름",
         "commentId" : "댓글 ID",  
         "comment" : "댓글 내용"
